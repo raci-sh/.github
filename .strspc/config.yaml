@@ -1,0 +1,8 @@
+# SteerSpec configuration for the org standard, realm sh.raci.github.
+rules:
+  - source: ./rules
+    scope: global
+evaluator:
+  provider: null   # structural checks only
+cache:
+  ttl: 24h

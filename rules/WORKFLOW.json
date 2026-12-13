@@ -1,0 +1,97 @@
+{
+  "$schema": "./_schema/entity.v1.schema.json",
+  "entity": {
+    "id": "WORKFLOW",
+    "title": "Workflows",
+    "description": "GitHub Actions workflows in raci-sh repositories."
+  },
+  "rule_set": {
+    "version": "0.1.9",
+    "timestamp": "2026-12-13T11:23:18Z",
+    "hash": "blake3:c818758a8be7aee7f69da57891207705e1ae6245b81484abc8c8dc094b56ba3b"
+  },
+  "rules": [
+    {
+      "id": "WORKFLOW-001",
+      "revision": 0,
+      "state": "D",
+      "body": "Every repository MUST require the pr-title check, which enforces Conventional Commits titles, on its default branch.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-002",
+      "revision": 0,
+      "state": "D",
+      "body": "A workflow MUST pin every action outside raci-sh to a full commit SHA followed by a comment naming its version.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-003",
+      "revision": 0,
+      "state": "D",
+      "body": "Every repository MUST pin the same version of each SteerSpec action and reusable workflow, no more than one minor version behind its latest release.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-004",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository with a rules realm MUST run strspc lint on every pull request.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-005",
+      "revision": 0,
+      "state": "D",
+      "body": "A spec or code repository MUST run strspc check on every pull request.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-006",
+      "revision": 0,
+      "state": "D",
+      "body": "A code repository MUST run strspc refs against the sh.raci realm on every pull request.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-007",
+      "revision": 0,
+      "state": "D",
+      "body": "A workflow MUST set its top-level permissions to contents: read, granting any wider scope per job.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-008",
+      "revision": 0,
+      "state": "D",
+      "body": "Every repository MUST have Dependabot version updates for github-actions, plus gomod in the code class.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "WORKFLOW-009",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository that publishes releases MUST cut them with release-please.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    }
+  ],
+  "notes": []
+}

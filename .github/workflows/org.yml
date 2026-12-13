@@ -1,0 +1,25 @@
+name: org
+
+# org/ must parse, name only known classes, and list one file per org ruleset.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
+      - name: Check org/
+        run: |
+          set -eu
+          jq -e '.repos | to_entries | all(.value.class as $c | $c | IN("spec","code","site","tap","meta"))' org/repos.json
+          jq -e '.repos | to_entries | all(.value.visibility | IN("public","internal","private"))' org/repos.json
+          for f in org/rulesets/*.json; do
+            jq -e --arg n "$(basename "$f" .json)" '.name == $n and (.target | IN("branch","tag")) and (.rules | length > 0)' "$f"
+          done

@@ -1,0 +1,70 @@
+{
+  "$schema": "./_schema/entity.v1.schema.json",
+  "entity": {
+    "id": "ORG",
+    "title": "Org rulesets",
+    "description": "Rulesets set at the raci-sh organization level, kept in org/rulesets/."
+  },
+  "rule_set": {
+    "version": "0.1.6",
+    "timestamp": "2026-12-13T11:23:18Z",
+    "hash": "blake3:8c23b0d1c4a2e1ed4a0d64253c85e022c9514079bc74f98a2ed9ee07a1c579f6"
+  },
+  "rules": [
+    {
+      "id": "ORG-001",
+      "revision": 0,
+      "state": "D",
+      "body": "Every org ruleset MUST be defined in org/rulesets/ in raci-sh/.github and match its file there.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "ORG-002",
+      "revision": 0,
+      "state": "D",
+      "body": "An org ruleset MUST require a pull request with one approval to change the default branch, main or develop of every repository.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "ORG-003",
+      "revision": 0,
+      "state": "D",
+      "body": "An org ruleset MUST require signed commits on every branch of every repository.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "ORG-004",
+      "revision": 0,
+      "state": "D",
+      "body": "An org ruleset MUST block the update and deletion of tags matching v* in every repository.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "ORG-005",
+      "revision": 0,
+      "state": "D",
+      "body": "An org ruleset MUST request a Copilot review on every push to a pull request into the default branch.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "ORG-006",
+      "revision": 0,
+      "state": "D",
+      "body": "A ruleset bypass MUST be listed with its actor and mode in org/rulesets/, through a pull request the Chef approves.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    }
+  ],
+  "notes": []
+}
