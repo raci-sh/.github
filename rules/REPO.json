@@ -1,0 +1,88 @@
+{
+  "$schema": "./_schema/entity.v1.schema.json",
+  "entity": {
+    "id": "REPO",
+    "title": "Repository settings",
+    "description": "Settings of each raci-sh repository, by the class org/repos.json gives it."
+  },
+  "rule_set": {
+    "version": "0.1.8",
+    "timestamp": "2026-12-13T11:31:13Z",
+    "hash": "blake3:87d65c81568809398c0ce017a353bec956f3fc1576345da7398d7c8b772cdc2a"
+  },
+  "rules": [
+    {
+      "id": "REPO-001",
+      "revision": 0,
+      "state": "D",
+      "body": "Every repository in raci-sh MUST be listed in org/repos.json with its class: spec, code, site, tap or meta.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-002",
+      "revision": 0,
+      "state": "D",
+      "body": "The default branch of a repository MUST be develop for the code and site classes, which promote to main, and main for every other class.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-003",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository MUST allow only squash merges into develop and only merge commits into main when its default branch is develop.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-004",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository whose default branch is main MUST allow only squash merges.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-005",
+      "revision": 0,
+      "state": "D",
+      "body": "Every repository MUST delete a pull request's head branch after merge.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-006",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository MUST have a CODEOWNERS file that names the Chef as owner of .github/, rules/ and .strspc/.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-007",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository MUST have the visibility org/repos.json gives it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    },
+    {
+      "id": "REPO-008",
+      "revision": 0,
+      "state": "D",
+      "body": "A repository MUST require, on its default branch, the checks org/repos.json lists for its class and for the repository itself.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-13",
+      "supersedes": null
+    }
+  ],
+  "notes": []
+}

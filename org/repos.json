@@ -1,0 +1,147 @@
+{
+  "org": "raci-sh",
+  "enterprise_rulesets": [
+    "Compliance",
+    "Signed Commit"
+  ],
+  "classes": {
+    "spec": {
+      "default_branch": "main",
+      "merge": {
+        "main": [
+          "squash"
+        ]
+      },
+      "required_checks": [
+        "pr-title",
+        "rules / lint",
+        "check / check"
+      ],
+      "strspc": [
+        "lint",
+        "check"
+      ]
+    },
+    "code": {
+      "default_branch": "develop",
+      "merge": {
+        "develop": [
+          "squash"
+        ],
+        "main": [
+          "merge"
+        ]
+      },
+      "required_checks": [
+        "pr-title",
+        "lint-go",
+        "test"
+      ],
+      "strspc": [
+        "check",
+        "refs"
+      ],
+      "dependabot": [
+        "github-actions",
+        "gomod"
+      ]
+    },
+    "site": {
+      "default_branch": "develop",
+      "merge": {
+        "develop": [
+          "squash"
+        ],
+        "main": [
+          "merge"
+        ]
+      },
+      "required_checks": [
+        "pr-title",
+        "build"
+      ],
+      "strspc": []
+    },
+    "tap": {
+      "default_branch": "main",
+      "merge": {
+        "main": [
+          "squash"
+        ]
+      },
+      "required_checks": [
+        "pr-title"
+      ],
+      "strspc": []
+    },
+    "meta": {
+      "default_branch": "main",
+      "merge": {
+        "main": [
+          "squash"
+        ]
+      },
+      "required_checks": [
+        "pr-title"
+      ],
+      "strspc": []
+    }
+  },
+  "repos": {
+    "raci-spec": {
+      "class": "spec",
+      "visibility": "public",
+      "releases": true
+    },
+    "raci-manager": {
+      "class": "code",
+      "visibility": "public",
+      "releases": true
+    },
+    "raci-CLI": {
+      "class": "code",
+      "visibility": "public",
+      "releases": true
+    },
+    "raci-www": {
+      "class": "site",
+      "visibility": "internal",
+      "releases": true
+    },
+    "homebrew-tap": {
+      "class": "tap",
+      "visibility": "public",
+      "releases": true
+    },
+    ".github": {
+      "class": "meta",
+      "visibility": "public",
+      "releases": false,
+      "strspc": [
+        "lint"
+      ],
+      "required_checks_extra": [
+        "rules / lint"
+      ]
+    },
+    ".claude": {
+      "class": "meta",
+      "visibility": "internal",
+      "releases": false,
+      "strspc": [
+        "lint"
+      ],
+      "required_checks_extra": [
+        "rules / lint",
+        "check"
+      ]
+    },
+    ".github-private": {
+      "class": "meta",
+      "visibility": "internal",
+      "releases": false,
+      "skip": "empty and unused; reserved by the org"
+    }
+  },
+  "$comment": "required_checks are check-run names as GitHub reports them. A check is listed only once its workflow exists; a repository adds its own with required_checks_extra and narrows strspc with its own strspc list. A repository with skip is listed but not audited."
+}
